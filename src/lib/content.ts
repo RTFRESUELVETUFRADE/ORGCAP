@@ -332,7 +332,97 @@ export const about = {
     "Para nosotros, el aprendizaje tiene valor cuando puede trasladarse a la práctica. Articulamos contenidos técnicos y habilidades humanas, combinando formación, reflexión, ejercicios aplicados y planes de acción.",
 };
 
-export const blogPosts = [
+/** Un bloque de texto simple es un párrafo; los demás tipos permiten notas más detalladas. */
+export type BlogBlock =
+  | string
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "quote"; text: string; source: string }
+  | { type: "image"; src: string; alt: string; caption: string }
+  | { type: "video"; youtubeId: string; title: string; caption: string };
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  image: string;
+  imageAlt?: string;
+  body: BlogBlock[];
+};
+
+export const blogPosts: BlogPost[] = [
+  {
+    slug: "jornadas-sml-autocuidado-adicciones",
+    title: "El hilo que nos une: dos jornadas de autocuidado y prevención de adicciones con el Servicio Médico Legal",
+    excerpt:
+      "Rancagua y La Serena, 10 y 11 de diciembre. Así trabajamos con los equipos del SML un tema que muchas veces se vive en soledad.",
+    date: "2026-12-17",
+    image: "/images/sml/autocuidado-2026-red-humana.jpg",
+    imageAlt: "Participantes de la jornada en La Serena sostienen los extremos de una red de lana roja",
+    body: [
+      "La semana pasada volvimos a trabajar con el Servicio Médico Legal (SML). El jueves 10 de diciembre estuvimos en Rancagua y el viernes 11 en La Serena, con la jornada presencial «Autocuidado en riesgos psicosociales con enfoque en adicciones», adjudicada mediante licitación pública.",
+      "El encargo vino del Departamento de Gestión y Desarrollo de Personas del SML. En el campo forense, el contacto constante con sucesos impactantes y la presión de los plazos elevan el estrés, y también el riesgo de buscar alivio en el consumo. La jornada se pensó para conversarlo a tiempo: reconocer qué protege a un equipo y detectar las señales tempranas.",
+      { type: "heading", text: "Un ovillo de lana para empezar" },
+      "Los dos encuentros partieron igual. De pie y en círculo, cada persona dijo su nombre, su unidad y lo que esperaba encontrar, y luego lanzó un ovillo de lana roja sin soltar su extremo. En pocos minutos había una red en el centro de la sala, que solo se mantiene en el aire si nadie suelta su parte.",
+      "Después acordamos las reglas del día: lo personal que se comparte ahí, se queda ahí; se escucha sin juzgar; el celular va en silencio; y nadie está obligado a contar lo suyo.",
+      {
+        type: "image",
+        src: "/images/sml/autocuidado-2026-rancagua-circulo.jpg",
+        alt: "Participantes sentados en círculo, con sus apuntes, en un salón de madera con ventanas al jardín",
+        caption: "Rancagua, Balneario El Edén. Sillas en círculo para trabajar mirándose las caras.",
+      },
+      { type: "heading", text: "Primero comprender, después cuidarse" },
+      "Cada grupo trabajó cuatro horas, divididas en dos módulos. El primero abordó los conceptos básicos: la diferencia entre uso, consumo de riesgo y dependencia, y por qué el alivio rápido puede transformarse en un círculo difícil de romper. Con una idea de base: la adicción es un problema de salud, no una falla moral.",
+      "Para llevarlo a la práctica analizamos en duplas tres casos ficticios, cercanos a la realidad del servicio, y jugamos «¿Mito o realidad?»: seis afirmaciones en voz alta y un grupo que decide levantando una tarjeta roja o verde. La que habla de la «falta de voluntad» abrió una de las discusiones más intensas.",
+      {
+        type: "image",
+        src: "/images/sml/autocuidado-2026-mito-realidad.jpg",
+        alt: "Una mano levanta una tarjeta verde con la palabra «Realidad»",
+        caption: "«¿Mito o realidad?»: cada persona toma posición antes de conversar la respuesta.",
+      },
+      "El segundo módulo se centró en el cuidado, propio y del equipo, con herramientas que se pueden usar en un día normal de trabajo:",
+      {
+        type: "list",
+        items: [
+          "Respiración consciente: cuatro tiempos para inhalar y seis para exhalar.",
+          "Anclaje de un recurso: un gesto discreto para volver a un momento de calma.",
+          "Una pausa para mirarse: escribir una sola palabra que nombre algo que hoy no se está diciendo.",
+          "El mapa del equipo: qué nos desgasta, qué nos protege, cómo nos damos cuenta y qué queremos hacer distinto.",
+        ],
+      },
+      "La conducción estuvo a cargo de nuestros relatores Manuel Octavio Díaz, Aida Cristi Cortés y Tatiana Dinamarca, en coordinación con Eduardo Rocha, psicólogo del SML.",
+      { type: "heading", text: "Lo que pasó en la sala" },
+      "El cierre fue cara a cara. En la dinámica «Lo que más me gusta de ti», cada persona le dijo a otra lo que valora de ella. Muchas terminaron en un abrazo.",
+      {
+        type: "quote",
+        text: "Siempre estamos mirando lo malo del otro, lo que le falta. Y hoy día poder expresar lo bueno del otro, sentirse que quizás uno sí está haciendo las cosas bien.",
+        source: "Asistente, jornada de Rancagua",
+      },
+      {
+        type: "quote",
+        text: "Me voy feliz. Me siento más liviana de poder haber dicho lo que uno piensa y lo que siente.",
+        source: "Asistente, jornada de La Serena",
+      },
+      {
+        type: "image",
+        src: "/images/sml/autocuidado-2026-pulsera.jpg",
+        alt: "Manos con pulseras de lana roja escriben sobre una tabla de apuntes",
+        caption: "Al deshacer la red, cada persona se llevó un trozo del hilo en la muñeca.",
+      },
+      { type: "heading", text: "El documental de la jornada" },
+      "Registramos ambos encuentros en un documental de siete minutos, con el trabajo en sala y las palabras de quienes participaron.",
+      {
+        type: "video",
+        youtubeId: "QJeMW-6oxA0",
+        title: "El hilo que nos une | Documental sobre autocuidado y adicciones en el trabajo",
+        caption: "«El hilo que nos une», documental de las jornadas en Rancagua y La Serena.",
+      },
+      { type: "heading", text: "Lo que sigue" },
+      "La propuesta contempla un programa de acompañamiento de doce meses, porque una jornada abre la conversación, pero el cuidado se sostiene en el tiempo. Agradecemos al Servicio Médico Legal por la confianza y a cada participante por la franqueza con que se sumó.",
+      "Pedir ayuda también es autocuidado. Si tú o alguien cercano necesita orientación, el Fono Drogas y Alcohol de SENDA atiende en el 1412, de forma gratuita y confidencial.",
+    ],
+  },
   {
     slug: "jornadas-sml-gestion-emocional",
     title: "Gestión de las emociones en contextos de alta exigencia: nuestras jornadas con el Servicio Médico Legal",

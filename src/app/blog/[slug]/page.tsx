@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
+import { BlogBlockView } from "@/components/blog-block";
 import { CtaBand } from "@/components/cta-band";
 import { blogPosts } from "@/lib/content";
 import { formatDate } from "@/lib/date";
@@ -46,7 +47,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
           <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl">
             <Image
               src={post.image}
-              alt=""
+              alt={post.imageAlt ?? ""}
               fill
               priority
               sizes="(min-width: 1024px) 48rem, 100vw"
@@ -55,10 +56,8 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
           </div>
 
           <div className="prose-custom mt-10 space-y-5">
-            {post.body.map((paragraph, i) => (
-              <p key={i} className="text-base leading-relaxed text-slate-700">
-                {paragraph}
-              </p>
+            {post.body.map((block, i) => (
+              <BlogBlockView key={i} block={block} />
             ))}
           </div>
         </Container>
